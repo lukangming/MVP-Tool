@@ -294,13 +294,14 @@ void Home_WorkWid::checkMac(int tp, const QString &mac)
 
 void Home_WorkWid::checkPn(const QString &sn)
 {
-    if (sn.length() != 11) {
-        ui->textEdit->append("SN码长度应为11位！");
+    if (sn.length() != 18) {
+        ui->textEdit->append("SN码长度应为18位！");
         allTestState = false;
         mDev->dt.reason += " SN码长度不合格";
         return;
     }
 
+    //048 2 01 25286 00 55148
     QString expectedFactor = "048";
     QString expectedTp = "2";
     QString expectedBench = "01";
@@ -309,16 +310,46 @@ void Home_WorkWid::checkPn(const QString &sn)
     QString factor = sn.mid(0, 3);
     QString tp = sn.mid(3, 1);
     QString bench = sn.mid(4, 2);
-    QString free = sn.mid(9, 2);
+    QString free = sn.mid(11, 2);
 
-    // 检查固定部分是否都符合
-    if (factor != expectedFactor || tp != expectedTp || bench != expectedBench || free != expectedFree) {
-        ui->textEdit->append("SN码固定部分不合格！");
+    bool pass = true;
+
+    // 检查 factor
+    if (factor != expectedFactor) {
+        ui->textEdit->append(QString("SN码厂商码不合格！期望: %1, 实际: %2").arg(expectedFactor, factor));
         allTestState = false;
-        mDev->dt.reason += " SN码固定部分不合格";
-        return;
+        mDev->dt.reason += " SN码厂商码不合格";
+        pass = false;
     }
-    ui->textEdit->append("SN码符合标准范围");
+
+    // 检查 tp
+    if (tp != expectedTp) {
+        ui->textEdit->append(QString("SN码类型码不合格！期望: %1, 实际: %2").arg(expectedTp, tp));
+        allTestState = false;
+        mDev->dt.reason += " SN码类型码不合格";
+        pass = false;
+    }
+
+    // 检查 bench
+    if (bench != expectedBench) {
+        ui->textEdit->append(QString("bench不合格！期望: %1, 实际: %2").arg(expectedBench, bench));
+        allTestState = false;
+        mDev->dt.reason += " bench 不合格";
+        pass = false;
+    }
+
+    // 检查 free
+    if (free != expectedFree) {
+        ui->textEdit->append(QString("SN码保留位不合格！期望: %1, 实际: %2").arg(expectedFree, free));
+        allTestState = false;
+        mDev->dt.reason += " SN码保留位不合格";
+        pass = false;
+    }
+
+    // 如果都合格
+    if (pass) {
+        ui->textEdit->append("SN码符合标准范围");
+    }
 }
 
 

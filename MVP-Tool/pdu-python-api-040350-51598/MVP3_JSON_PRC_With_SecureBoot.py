@@ -255,15 +255,15 @@ def check_tpm_detected(tpm_info):
         return tpm_info.detected is True
     except AttributeError:
         return False
-# if check_tpm_detected(Secure_Element):
-#     print("5.调试口关闭 测试 通过")
-# else:
-#     print("5.调试口关闭 测试 失败")
-
 if check_tpm_detected(Secure_Element):
-    print("5.调试口关闭 测试 失败")
-else:
     print("5.调试口关闭 测试 通过")
+else:
+    print("5.调试口关闭 测试 失败")
+
+# if check_tpm_detected(Secure_Element):
+#     print("5.调试口关闭 测试 失败")
+# else:
+#     print("5.调试口关闭 测试 通过")
 
 
 #Ethernet test
